@@ -89,7 +89,7 @@ export function normalizeSite(input: unknown): SiteContent {
     documents: (Array.isArray(s.documents) && s.documents.length ? s.documents : d.documents).slice(0, 20).map((doc, i) => ({
       id: str(doc.id, 40) || "doc-" + i,
       title: str(doc.title, 120) || "Document",
-      status: str(doc.status, 80) || "Not published",
+      status: str(doc.status, 80) || "Done",
       note: str(doc.note, 500),
       fileUrl: str(doc.fileUrl, 400),
     })),
