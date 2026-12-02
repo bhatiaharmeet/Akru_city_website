@@ -28,7 +28,7 @@ export const defaultSite: SiteContent = {
     { id: "title", title: "Land Title Documents", status: "Done", note: "Publish only after the document is verified.", fileUrl: "" },
     { id: "layout", title: "Approved Layout", status: "Done", note: "The approved legal layout drawing has not been uploaded.", fileUrl: "" },
     { id: "survey", title: "Survey Number Details", status: "Subject to document verification", note: "Survey number 1205/P is subject to document verification.", fileUrl: "" },
-    { id: "deed", title: "Sale Deed and Registration Information", status: "Done", note: "Registration status has not been published on this website.", fileUrl: "" },
+    { id: "deed", title: "Sale Deed and Registration Information", status: "Open", note: "Registration status has not been published on this website.", fileUrl: "" },
     { id: "rera", title: "RERA Registration or Applicable Exemption", status: "Done", note: "RERA registration or an applicable exemption has not been published.", fileUrl: "" },
   ],
   paymentPlan: { published: false, rows: [] },
