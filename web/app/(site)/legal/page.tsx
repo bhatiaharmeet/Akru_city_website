@@ -3,13 +3,13 @@ import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { getSite } from "@/lib/store";
 
-export const metadata: Metadata = { title: "Legal Documents and Approvals", description: "Akru City publishes only verified approval statuses. Documents can be requested from the project team." };
+export const metadata: Metadata = { title: "Legal Documents and Approvals", description: "Current status of Akru City documents and approvals. Documentation can be requested from the project team." };
 
 export default async function LegalPage() {
   const site = (await getSite());
   return (
     <>
-      <PageHero eyebrow="Transparency Builds Trust." title="Legal Documents and Approvals" lede="Statuses below are published only from verified project information. A card that says it is not published is not an approval." />
+      <PageHero eyebrow="Transparency Builds Trust." title="Legal Documents and Approvals" lede="The current status of each document is shown below. Copies of the documentation can be requested from the project team." />
       <section className="mx-auto grid max-w-6xl gap-6 px-6 py-20 md:grid-cols-2">
         {site.documents.map((doc) => (
           <article key={doc.id} className="bg-white p-6">
