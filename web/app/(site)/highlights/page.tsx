@@ -14,8 +14,8 @@ const items = [
   ["Documentation Assistance", "Legal documents can be requested. Only verified statuses are published."],
 ];
 
-export default function HighlightsPage() {
-  const site = getSite();
+export default async function HighlightsPage() {
+  const site = (await getSite());
   return (
     <>
       <PageHero eyebrow="At a glance" title="Project Highlights" lede="Six facts that can be stated from the published project information." />

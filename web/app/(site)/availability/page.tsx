@@ -8,8 +8,8 @@ export const metadata: Metadata = { title: "Plot Availability", description: "Ak
 
 const label = { available: "Available", booked: "Booked", hold: "On hold", unavailable: "Not available" };
 
-export default function AvailabilityPage() {
-  const site = getSite();
+export default async function AvailabilityPage() {
+  const site = (await getSite());
   return (
     <>
       <PageHero eyebrow="Inventory" title="Plot Availability" lede="Availability is subject to confirmation. Nothing is marked sold or available until management uploads the inventory." />

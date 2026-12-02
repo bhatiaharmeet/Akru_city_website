@@ -5,8 +5,8 @@ import { getSite } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Payment Plan", description: "The Akru City payment schedule is published only when supplied by the project. Request it from the team." };
 
-export default function PaymentPage() {
-  const site = getSite();
+export default async function PaymentPage() {
+  const site = (await getSite());
   const published = site.paymentPlan.published && site.paymentPlan.rows.length > 0;
   return (
     <>

@@ -7,8 +7,8 @@ export const metadata: Metadata = { title: "Location and Connectivity", descript
 
 const places = ["Akru Village", "Dholera SIR boundary", "Dholera International Airport", "Ahmedabad–Dholera Expressway", "ABCD Building", "Industrial development zones", "Semiconductor ecosystem", "Ahmedabad"];
 
-export default function LocationPage() {
-  const site = getSite();
+export default async function LocationPage() {
+  const site = (await getSite());
   const ready = site.map.lat !== null && site.map.lng !== null;
   const dest = ready ? site.map.lat + "," + site.map.lng : "";
   return (

@@ -5,8 +5,8 @@ import { getSite } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Legal Documents and Approvals", description: "Akru City publishes only verified approval statuses. Documents can be requested from the project team." };
 
-export default function LegalPage() {
-  const site = getSite();
+export default async function LegalPage() {
+  const site = (await getSite());
   return (
     <>
       <PageHero eyebrow="Transparency Builds Trust." title="Legal Documents and Approvals" lede="Statuses below are published only from verified project information. A card that says it is not published is not an approval." />

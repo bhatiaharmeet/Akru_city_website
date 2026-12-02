@@ -24,8 +24,8 @@ const reasons = [
   ["Professional Customer Support", "Site visits, callbacks, documents and payment plans can be requested from the project team."],
 ];
 
-export default function HomePage() {
-  const site = getSite();
+export default async function HomePage() {
+  const site = (await getSite());
   const price = formatINR(site.pricing.bspPerSqYd);
   const jsonLd = {
     "@context": "https://schema.org",

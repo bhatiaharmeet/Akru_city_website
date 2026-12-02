@@ -22,7 +22,7 @@ export default async function LandingPage({ params }: { params: Promise<{ campai
   const { campaign } = await params;
   const item = campaigns[campaign];
   if (!item) notFound();
-  const site = getSite();
+  const site = (await (await getSite()));
   return (
     <section className="bg-green px-6 pt-32 pb-20 text-ivory">
       <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-2">

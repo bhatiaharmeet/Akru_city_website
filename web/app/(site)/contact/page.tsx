@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Contact Akru City", description: "Bo
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const q = await searchParams;
-  const site = getSite();
+  const site = (await getSite());
   const intent = typeof q.intent === "string" ? q.intent : "site-visit";
   const plotId = typeof q.plot === "string" ? q.plot : "";
   const estimate = typeof q.estimate === "string" ? q.estimate : "";

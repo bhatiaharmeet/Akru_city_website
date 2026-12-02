@@ -5,13 +5,13 @@ import { getSite } from "@/lib/store";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getSite().blog.find((item) => item.slug === slug);
+  const post = (await (await getSite())).blog.find((item) => item.slug === slug);
   return { title: post?.title || "Journal", description: post?.excerpt || "" };
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = getSite().blog.find((item) => item.slug === slug);
+  const post = (await (await getSite())).blog.find((item) => item.slug === slug);
   if (!post) notFound();
   return (
     <>

@@ -5,8 +5,8 @@ import { getSite } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Interactive Master Plan", description: "Select an Akru City plot when inventory is published. Availability is subject to confirmation." };
 
-export default function MasterPlanPage() {
-  const site = getSite();
+export default async function MasterPlanPage() {
+  const site = (await getSite());
   return (
     <>
       <PageHero eyebrow="Master plan" title="Interactive Master Plan" lede="Zoom, pan and select a plot once inventory is uploaded. The approved legal layout is a separate document." />

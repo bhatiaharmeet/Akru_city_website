@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "akru-city",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-06-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "akru-city"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "akru-city-db",
+      "database_id": "7e8c8113-c633-4d98-9daf-3b48ed245abe",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "routes": [
+    { "pattern": "www.akrucity.com", "custom_domain": true },
+    { "pattern": "akrucity.com", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}

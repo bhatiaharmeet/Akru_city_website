@@ -6,8 +6,8 @@ import { getSite } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
-  const site = getSite();
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const site = (await getSite());
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[70] focus:bg-gold focus:px-4 focus:py-2">Skip to content</a>

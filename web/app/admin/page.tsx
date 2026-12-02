@@ -12,5 +12,5 @@ export default async function AdminPage() {
   if (!adminConfigured()) redirect("/admin/login");
   const jar = await cookies();
   if (!verifySession(jar.get(SESSION_COOKIE)?.value)) redirect("/admin/login");
-  return <AdminDashboard initial={getSite()} enquiries={getEnquiries()} />;
+  return <AdminDashboard initial={await getSite()} enquiries={await getEnquiries()} />;
 }

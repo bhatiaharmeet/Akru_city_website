@@ -5,8 +5,8 @@ import { getSite } from "@/lib/store";
 
 export const metadata: Metadata = { title: "Journal", description: "Notes from Akru City about the project, written without unverified statistics." };
 
-export default function BlogPage() {
-  const site = getSite();
+export default async function BlogPage() {
+  const site = (await getSite());
   return (
     <>
       <PageHero eyebrow="Journal" title="Notes from the project" lede="Short articles the project can edit. They do not add figures that are not on the rest of the site." />

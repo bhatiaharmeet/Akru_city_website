@@ -6,8 +6,8 @@ import { getSite } from "@/lib/store";
 
 export const metadata: Metadata = { title: "FAQs", description: "Answers about Akru City location, price, PLC, development charges, visits and availability, using only published project information." };
 
-export default function FaqPage() {
-  const faqs = buildFaqs(getSite());
+export default async function FaqPage() {
+  const faqs = buildFaqs((await getSite()));
   const jsonLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) };
   return (
     <>

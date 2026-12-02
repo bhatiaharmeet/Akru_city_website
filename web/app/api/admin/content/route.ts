@@ -12,6 +12,6 @@ export async function PUT(request: Request) {
   if (!(await allowed())) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
   const body = await request.json().catch(() => null);
   if (!body) return NextResponse.json({ error: "Nothing to save." }, { status: 400 });
-  const site = saveSite(body);
+  const site = await saveSite(body);
   return NextResponse.json({ ok: true, site });
 }

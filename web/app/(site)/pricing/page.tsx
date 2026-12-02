@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Pricing and Cost Calculator", descri
 
 export default async function PricingPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const q = await searchParams;
-  const site = getSite();
+  const site = (await getSite());
   const area = typeof q.area === "string" ? q.area : "200";
   const category: PlotCategory = q.category === "preferential" ? "preferential" : "standard";
   const plot = typeof q.plot === "string" ? q.plot : "";

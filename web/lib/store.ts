@@ -7,6 +7,26 @@ const dataDir = path.join(process.cwd(), "data");
 const siteFile = path.join(dataDir, "site.json");
 const enquiryFile = path.join(dataDir, "enquiries.json");
 
+type D1Statement = {
+  bind(...values: unknown[]): D1Statement;
+  all<T = unknown>(): Promise<{ results: T[] }>;
+  first<T = unknown>(): Promise<T | null>;
+  run(): Promise<unknown>;
+};
+type D1 = { prepare(sql: string): D1Statement };
+
+// On Cloudflare Workers the data lives in the D1 binding named DB. Everywhere else
+// (local development, a plain Node server) it falls back to JSON files in /data.
+async function database(): Promise<D1 | null> {
+  try {
+    const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+    const { env } = await getCloudflareContext({ async: true });
+    return (env as unknown as { DB?: D1 }).DB ?? null;
+  } catch {
+    return null;
+  }
+}
+
 function num(value: unknown, fallback: number, min = 0) {
   return typeof value === "number" && Number.isFinite(value) && value >= min ? value : fallback;
 }
@@ -127,7 +147,16 @@ export function normalizeSite(input: unknown): SiteContent {
   };
 }
 
-export function getSite(): SiteContent {
+export async function getSite(): Promise<SiteContent> {
+  const db = await database();
+  if (db) {
+    try {
+      const row = await db.prepare("SELECT json FROM site WHERE id = 1").first<{ json: string }>();
+      return row ? normalizeSite(JSON.parse(row.json)) : defaultSite;
+    } catch {
+      return defaultSite;
+    }
+  }
   try {
     return normalizeSite(JSON.parse(fs.readFileSync(siteFile, "utf8")));
   } catch {
@@ -135,14 +164,22 @@ export function getSite(): SiteContent {
   }
 }
 
-export function saveSite(input: unknown) {
+export async function saveSite(input: unknown): Promise<SiteContent> {
   const site = normalizeSite(input);
+  const db = await database();
+  if (db) {
+    await db
+      .prepare("INSERT INTO site (id, json) VALUES (1, ?) ON CONFLICT(id) DO UPDATE SET json = excluded.json")
+      .bind(JSON.stringify(site))
+      .run();
+    return site;
+  }
   fs.mkdirSync(dataDir, { recursive: true });
   fs.writeFileSync(siteFile, JSON.stringify(site, null, 2));
   return site;
 }
 
-export function getEnquiries(): Enquiry[] {
+function readEnquiryFile(): Enquiry[] {
   try {
     const parsed = JSON.parse(fs.readFileSync(enquiryFile, "utf8"));
     return Array.isArray(parsed) ? parsed : [];
@@ -151,7 +188,55 @@ export function getEnquiries(): Enquiry[] {
   }
 }
 
-export function saveEnquiries(rows: Enquiry[]) {
+function writeEnquiryFile(rows: Enquiry[]) {
   fs.mkdirSync(dataDir, { recursive: true });
   fs.writeFileSync(enquiryFile, JSON.stringify(rows, null, 2));
+}
+
+export async function getEnquiries(): Promise<Enquiry[]> {
+  const db = await database();
+  if (db) {
+    try {
+      const { results } = await db.prepare("SELECT json FROM enquiries ORDER BY created_at DESC LIMIT 5000").all<{ json: string }>();
+      return results.flatMap((row) => {
+        try {
+          return [JSON.parse(row.json) as Enquiry];
+        } catch {
+          return [];
+        }
+      });
+    } catch {
+      return [];
+    }
+  }
+  return readEnquiryFile();
+}
+
+export async function addEnquiry(enquiry: Enquiry): Promise<void> {
+  const db = await database();
+  if (db) {
+    await db
+      .prepare("INSERT INTO enquiries (id, created_at, json) VALUES (?, ?, ?)")
+      .bind(enquiry.id, enquiry.createdAt, JSON.stringify(enquiry))
+      .run();
+    return;
+  }
+  writeEnquiryFile([enquiry, ...readEnquiryFile()].slice(0, 5000));
+}
+
+export async function setEnquiryStatus(id: string, status: Enquiry["status"]): Promise<boolean> {
+  const db = await database();
+  if (db) {
+    const row = await db.prepare("SELECT json FROM enquiries WHERE id = ?").bind(id).first<{ json: string }>();
+    if (!row) return false;
+    const enquiry = { ...(JSON.parse(row.json) as Enquiry), status };
+    await db.prepare("UPDATE enquiries SET json = ? WHERE id = ?").bind(JSON.stringify(enquiry), id).run();
+    return true;
+  }
+  const rows = readEnquiryFile();
+  const row = rows.find((item) => item.id === id);
+  if (!row) return false;
+  row.status = status;
+  writeEnquiryFile(rows);
+  return true;
 }
