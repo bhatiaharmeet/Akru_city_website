@@ -1,0 +1,86 @@
+import type { SiteContent } from "./types";
+
+export const defaultSite: SiteContent = {
+  branding: { logoUrl: "" },
+  pricing: {
+    bspPerSqYd: 9999,
+    plcPerSqYd: 1000,
+    developmentCharges: { method: "unset", amount: null },
+    quickSizes: [117, 150, 171.94, 200, 250, 300],
+    maxArea: 100000,
+  },
+  contact: {
+    phone: "",
+    whatsapp: "",
+    email: "",
+    address: "",
+    brochureUrl: "",
+    instagram: "",
+    facebook: "",
+    linkedin: "",
+    youtube: "",
+  },
+  map: { lat: null, lng: null },
+  integrations: { ga4: "", gtm: "", googleAds: "", metaPixel: "", crmWebhook: "" },
+  documents: [
+    { id: "na", title: "NA Permission", status: "Not published", note: "Publish only after the document is verified.", fileUrl: "" },
+    { id: "noc", title: "NOC", status: "Not published", note: "Publish only after the document is verified.", fileUrl: "" },
+    { id: "title", title: "Land Title Documents", status: "Not published", note: "Publish only after the document is verified.", fileUrl: "" },
+    { id: "layout", title: "Approved Layout", status: "Not published", note: "The approved legal layout drawing has not been uploaded.", fileUrl: "" },
+    { id: "survey", title: "Survey Number Details", status: "Subject to document verification", note: "Survey number 1205/P is subject to document verification.", fileUrl: "" },
+    { id: "deed", title: "Sale Deed and Registration Information", status: "Not published", note: "Registration status has not been published on this website.", fileUrl: "" },
+    { id: "rera", title: "RERA Registration or Applicable Exemption", status: "Not published", note: "RERA registration or an applicable exemption has not been published.", fileUrl: "" },
+  ],
+  paymentPlan: { published: false, rows: [] },
+  plots: [],
+  offer: "",
+  media: [
+    {
+      id: "hero",
+      src: "/images/hero.jpg",
+      category: "renders",
+      alt: "Artistic impression of an aerial plotted development with a stone entrance at golden hour",
+      caption: "Artistic impression. Not a photograph of the Akru City site, and not the approved layout.",
+    },
+    {
+      id: "entrance",
+      src: "/images/entrance.jpg",
+      category: "renders",
+      alt: "Artistic impression of a contemporary stone entrance with landscaping and evening light",
+      caption: "Artistic impression of a grand entrance. The approved brochure entrance has not been supplied, so this is not the final gate design.",
+    },
+    {
+      id: "roads",
+      src: "/images/roads.jpg",
+      category: "renders",
+      alt: "Artistic impression of a landscaped internal road with young trees and street lighting",
+      caption: "Artistic impression of planned internal roads, landscaping and street lighting. Subject to confirmed specifications.",
+    },
+    {
+      id: "villa",
+      src: "/images/villa.jpg",
+      category: "homes",
+      alt: "Sample home concept: a contemporary villa courtyard with a landscaped garden",
+      caption: "Sample home concept. A home is not included in the plot price.",
+    },
+    {
+      id: "family",
+      src: "/images/family.jpg",
+      category: "homes",
+      alt: "Lifestyle image of an Indian family together in a garden",
+      caption: "Lifestyle image about family and land held across generations. Not a photograph of Akru City residents or the project site.",
+    },
+  ],
+  videos: [],
+  tourUrl: "",
+  blog: [
+    {
+      slug: "a-bond-with-happiness",
+      title: "A bond with happiness",
+      excerpt: "Akru City is a residential plotted development in Akru, near Dholera SIR, offered at a published basic sale price.",
+      body: "Akru City is a thoughtfully planned residential plotted development located in Akru, near Dholera SIR, Gujarat.\n\nThe published basic sale price is ₹9,999 per square yard. Preferential location charges are ₹1,000 per square yard where they apply. Development charges are additional. This note does not estimate returns, and it does not describe the project as being inside Dholera SIR.\n\nPlot availability, the payment schedule, and legal approvals are published on this website only after they are confirmed by the project.",
+    },
+  ],
+  seoDescription:
+    "Akru City offers premium residential plots near Dholera, Gujarat, from ₹9,999 per sq. yd. Development charges additional. A Bond With Happiness.",
+};
