@@ -13,7 +13,7 @@ export function MobileBar({ contact }: { contact: SiteContent["contact"] }) {
       <a href={call} className="grid min-h-14 place-items-center" onClick={() => track("call_click")}>Call</a>
       <a href={wa} className="grid min-h-14 place-items-center" onClick={() => track("whatsapp_click")}>WhatsApp</a>
       <a href={brochure} className="grid min-h-14 place-items-center" onClick={() => track("brochure_download")}>Brochure</a>
-      <Link href="/contact?intent=site-visit" className="grid min-h-14 place-items-center bg-gold text-char" onClick={() => track("site_visit_request")}>Site Visit</Link>
+      <Link href="/contact?intent=site-visit" className="grid min-h-14 place-items-center bg-gold text-char" onClick={() => track("site_visit_request")}>Consultation</Link>
     </nav>
   );
 }

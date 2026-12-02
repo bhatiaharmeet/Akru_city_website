@@ -35,7 +35,7 @@ export function buildFaqs(site: SiteContent) {
     { q: "Can I construct a house?", a: "Akru City is a residential plotted development. Construction is subject to applicable permissions and approved plans. This website does not confirm that building permission has been granted." },
     { q: "Is Akru City inside Dholera SIR?", a: "Akru City is described as near Dholera SIR. This website does not state that the project is inside Dholera SIR." },
     { q: "Can NRIs purchase plots?", a: "NRI buyers can submit an NRI enquiry. Eligibility to purchase is subject to applicable law and confirmation by the project. This website does not state that a purchase is approved." },
-    { q: "How can I arrange a site visit?", a: "Use Book a Site Visit and share your contact details. A visit is confirmed only when the project team responds." },
+    { q: "How can I arrange a site visit?", a: "Use Book Consultation and share your contact details. A visit is confirmed only when the project team responds." },
     { q: "How can I download the brochure?", a: brochure },
     { q: "How can I check plot availability?", a: site.plots.length ? "Open Plot Availability or the master plan. The colour key shows the status uploaded by management, and it remains subject to confirmation." : "Open Plot Availability. Until management uploads inventory, no plot is marked available, booked, or on hold." },
   ];

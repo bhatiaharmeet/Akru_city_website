@@ -3,7 +3,7 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { PageHero } from "@/components/PageHero";
 import { getSite } from "@/lib/store";
 
-export const metadata: Metadata = { title: "Contact Akru City", description: "Book a site visit, request a callback, the brochure, legal documents or a payment plan for Akru City." };
+export const metadata: Metadata = { title: "Contact Akru City", description: "Book a consultation, request a callback, the brochure, legal documents or a payment plan for Akru City." };
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const q = await searchParams;

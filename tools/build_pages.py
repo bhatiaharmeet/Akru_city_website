@@ -23,7 +23,7 @@ def header(cur):
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
     <nav class="nav" id="site-nav" aria-label="Primary">
       <ul>{items}</ul>
-      <a class="btn btn--gold btn--sm" href="book-site-visit.html">Book Site Visit</a>
+      <a class="btn btn--gold btn--sm" href="book-site-visit.html">Book Consultation</a>
     </nav>
   </div>
 </header>'''
@@ -44,7 +44,7 @@ def footer():
           <li><a href="why-dholera.html">Why Dholera</a></li>
           <li><a href="master-plan.html">Master Plan</a></li>
           <li><a href="pricing.html">Pricing &amp; Calculator</a></li>
-          <li><a href="book-site-visit.html">Book a Site Visit</a></li>
+          <li><a href="book-site-visit.html">Book Consultation</a></li>
         </ul>
       </div>
       <div>
@@ -67,7 +67,7 @@ def footer():
   <a data-contact="call" href="book-site-visit.html?intent=callback#enquiry">{ICONS["call"]}Call</a>
   <a data-contact="whatsapp" href="book-site-visit.html?intent=whatsapp#enquiry">{ICONS["wa"]}WhatsApp</a>
   <a data-contact="brochure" href="book-site-visit.html?intent=brochure#enquiry">{ICONS["doc"]}Brochure</a>
-  <a class="is-primary" href="book-site-visit.html">{ICONS["cal"]}Site Visit</a>
+  <a class="is-primary" href="book-site-visit.html">{ICONS["cal"]}Consultation</a>
 </nav>'''
 
 def page(fname, title, desc, cur, body, scripts=()):
@@ -142,7 +142,7 @@ home = f'''<section class="hero on-dark" aria-labelledby="hero-title">
     <div class="grid-3" style="margin-top:48px">
       <article class="card card--white reveal"><div class="num-big">01</div><h3>Residential plots</h3><p>A thoughtfully planned residential plotted development near Dholera SIR.</p></article>
       <article class="card card--white reveal"><div class="num-big">02</div><h3>Strategic location</h3><p>Akru, near Dholera SIR, Gujarat.</p><a href="why-dholera.html">Why Dholera &rarr;</a></article>
-      <article class="card card--white reveal"><div class="num-big">03</div><h3>Site visit assistance</h3><p>See the project in person. Book a site visit and we will assist you.</p><a href="book-site-visit.html">Book a Site Visit &rarr;</a></article>
+      <article class="card card--white reveal"><div class="num-big">03</div><h3>Site visit assistance</h3><p>See the project in person. Book a consultation and we will assist you.</p><a href="book-site-visit.html">Book Consultation &rarr;</a></article>
     </div>
   </div>
 </section>
@@ -191,7 +191,7 @@ home = f'''<section class="hero on-dark" aria-labelledby="hero-title">
 <section class="section cta-band on-dark" aria-labelledby="cta-title">
   <div class="container reveal"><span class="eyebrow">A Bond with Happiness</span><h2 id="cta-title">Your Land. Your Legacy.</h2>
   <p class="lead">A thoughtful place to begin your next chapter.</p>
-  <div class="btn-row"><a class="btn btn--gold" href="book-site-visit.html">Book a Site Visit</a><a class="btn btn--outline" href="pricing.html#calculator">Calculate Your Plot Price</a></div></div>
+  <div class="btn-row"><a class="btn btn--gold" href="book-site-visit.html">Book Consultation</a><a class="btn btn--outline" href="pricing.html#calculator">Calculate Your Plot Price</a></div></div>
 </section>
 '''
 page("index.html","Akru City | Premium Residential Plots near Dholera SIR, Gujarat","Own a Piece of Tomorrow. Today. Premium residential plots near Dholera. Residential plots from \u20b99,999 per sq. yd.; development charges additional.","index.html",home,("home.js",))
@@ -218,7 +218,7 @@ about = phero("A Bond with Happiness","About Akru City","A thoughtfully planned 
     <div><dt>Developer</dt><dd><span class="placeholder">To be supplied</span></dd></div>
   </dl>
 </div></section>
-<section class="section cta-band on-dark"><div class="container reveal"><h2>See it for yourself</h2><p class="lead">Residential plots &bull; Strategic location &bull; Site visit assistance</p><div class="btn-row"><a class="btn btn--gold" href="book-site-visit.html">Book a Site Visit</a><a class="btn btn--outline" href="pricing.html#calculator">Calculate Your Plot Price</a></div></div></section>
+<section class="section cta-band on-dark"><div class="container reveal"><h2>See it for yourself</h2><p class="lead">Residential plots &bull; Strategic location &bull; Site visit assistance</p><div class="btn-row"><a class="btn btn--gold" href="book-site-visit.html">Book Consultation</a><a class="btn btn--outline" href="pricing.html#calculator">Calculate Your Plot Price</a></div></div></section>
 '''
 page("about.html","About | Akru City","About Akru City: a thoughtfully planned residential plotted development near Dholera SIR, Gujarat.","about.html",about)
 
@@ -238,7 +238,7 @@ why = phero("Strategic location","Why Dholera","Akru City sits in Akru, near Dho
     <article class="card card--white reveal" style="color:var(--char)"><h3 style="color:var(--green)">Industrial facilities</h3><p><span class="placeholder">Content to be supplied</span></p></article>
   </div>
 </div></section>
-<section class="section cta-band on-dark" style="background:var(--ivory);color:var(--char)"><div class="container reveal"><h2>Visit and see the location</h2><p class="lead" style="color:var(--muted)">Site visit assistance is available.</p><div class="btn-row"><a class="btn btn--gold" href="book-site-visit.html">Book a Site Visit</a><a class="btn btn--outline" style="color:var(--green);border-color:var(--green)" href="master-plan.html">View Master Plan</a></div></div></section>
+<section class="section cta-band on-dark" style="background:var(--ivory);color:var(--char)"><div class="container reveal"><h2>Visit and see the location</h2><p class="lead" style="color:var(--muted)">Site visit assistance is available.</p><div class="btn-row"><a class="btn btn--gold" href="book-site-visit.html">Book Consultation</a><a class="btn btn--outline" style="color:var(--green);border-color:var(--green)" href="master-plan.html">View Master Plan</a></div></div></section>
 '''
 page("why-dholera.html","Why Dholera | Akru City","Why Dholera: Akru City is located in Akru, near Dholera SIR, Gujarat.","why-dholera.html",why)
 
@@ -331,7 +331,7 @@ pricing = phero("Transparent pricing","Pricing &amp; Calculator","A simple, high
         <p class="calc__status" id="calc-status" role="status"></p>
         <div class="calc__more">
           <a class="btn btn--outline btn--sm" data-intent="payment-plan" href="book-site-visit.html#enquiry">Request Payment Plan</a>
-          <a class="btn btn--outline btn--sm" data-intent="site-visit" href="book-site-visit.html#enquiry">Book a Site Visit</a>
+          <a class="btn btn--outline btn--sm" data-intent="site-visit" href="book-site-visit.html#enquiry">Book Consultation</a>
           <a class="btn btn--outline btn--sm" data-intent="callback" href="book-site-visit.html#enquiry">Request Callback</a>
         </div>
       </div>
@@ -340,7 +340,7 @@ pricing = phero("Transparent pricing","Pricing &amp; Calculator","A simple, high
     <div class="calc-notes">
       <div class="reveal"><h4>Live calculation</h4><p>Area &times; &#8377;9,999. Add area &times; &#8377;1,000 only for applicable preferential plots.</p></div>
       <div class="reveal"><h4>Transparent charges</h4><p>Development charges are additional until a rate is configured. Statutory charges are shown separately.</p></div>
-      <div class="reveal"><h4>Conversion actions</h4><p>Download a PDF cost sheet, share on WhatsApp, request a payment plan or book a site visit.</p></div>
+      <div class="reveal"><h4>Conversion actions</h4><p>Download a PDF cost sheet, share on WhatsApp, request a payment plan or book a consultation.</p></div>
     </div>
     <p class="disclaimer reveal" style="margin-top:40px"><strong>Illustrative 200 sq. yd. standard plot: &#8377;19,99,800 + charges.</strong> Final price subject to confirmed charges and inventory. This estimate is indicative and does not constitute a booking confirmation or sale agreement. Prices are subject to revision and availability. Development charges, applicable PLC, stamp duty, registration and other charges are payable as applicable. Final pricing must be confirmed by an authorised project representative.</p>
   </div>
@@ -357,7 +357,7 @@ pricing = phero("Transparent pricing","Pricing &amp; Calculator","A simple, high
 page("pricing.html","Pricing & Price Calculator | Akru City","Calculate your Akru City plot price instantly: area x \u20b99,999 per sq. yd., PLC for preferential plots, development charges additional.","pricing.html",pricing,("pdf.js","calculator.js"))
 
 # ---------------- BOOK ----------------
-book = phero("Site visit assistance","Book a Site Visit","Residential plots &bull; Strategic location &bull; Site visit assistance") + '''
+book = phero("Site visit assistance","Book Consultation","Residential plots &bull; Strategic location &bull; Site visit assistance") + '''
 <section class="section" id="enquiry" aria-labelledby="enq-title">
   <div class="container split" style="align-items:start">
     <div class="reveal">
@@ -381,7 +381,7 @@ book = phero("Site visit assistance","Book a Site Visit","Residential plots &bul
           <div class="field"><label class="label" for="f-email">Email</label><input type="email" id="f-email" name="email" autocomplete="email" aria-describedby="e-email"><p class="field__error" id="e-email" role="alert" hidden></p></div>
           <div class="field"><label class="label" for="f-city">City</label><input type="text" id="f-city" name="city" autocomplete="address-level2"></div>
           <div class="field full"><label class="label" for="f-interest">I would like to</label>
-            <select id="f-interest" name="interest"><option value="site-visit">Book a site visit</option><option value="callback">Request a callback</option><option value="payment-plan">Request a payment plan</option><option value="brochure">Receive the brochure</option><option value="whatsapp">Chat on WhatsApp</option></select></div>
+            <select id="f-interest" name="interest"><option value="site-visit">Book a consultation</option><option value="callback">Request a callback</option><option value="payment-plan">Request a payment plan</option><option value="brochure">Receive the brochure</option><option value="whatsapp">Chat on WhatsApp</option></select></div>
           <div class="field full"><label class="label" for="f-msg">Message (optional)</label><textarea id="f-msg" name="message"></textarea></div>
           <div class="hp" aria-hidden="true"><label>Website <input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
           <div class="field full"><div class="check"><input type="checkbox" id="f-consent" name="consent" aria-describedby="e-consent"><label for="f-consent" data-consent-text>I agree to be contacted by Akru City regarding my enquiry by phone, WhatsApp, SMS or email. *</label></div><p class="field__error" id="e-consent" role="alert" hidden></p></div>
@@ -393,5 +393,5 @@ book = phero("Site visit assistance","Book a Site Visit","Residential plots &bul
   </div>
 </section>
 '''
-page("book-site-visit.html","Book a Site Visit | Akru City","Book a site visit to Akru City, premium residential plots near Dholera SIR, Gujarat.","book-site-visit.html",book)
+page("book-site-visit.html","Book Consultation | Akru City","Book a consultation to Akru City, premium residential plots near Dholera SIR, Gujarat.","book-site-visit.html",book)
 print("ok")

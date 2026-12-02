@@ -105,7 +105,7 @@ export const DISCLAIMER =
 export const INTENTS = [
   { value: "brochure", label: "Download Brochure" },
   { value: "price-list", label: "Request Price List" },
-  { value: "site-visit", label: "Book a Site Visit" },
+  { value: "site-visit", label: "Book Consultation" },
   { value: "virtual", label: "Schedule Virtual Consultation" },
   { value: "callback", label: "Request Callback" },
   { value: "legal", label: "Request Legal Documents" },

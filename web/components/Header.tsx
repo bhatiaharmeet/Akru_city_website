@@ -44,7 +44,7 @@ export function Header({ logoUrl }: { logoUrl: string }) {
           <button type="button" className="text-[0.72rem] font-semibold tracking-[0.14em] uppercase" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
             {open ? "Close" : "Menu"}
           </button>
-          <Link href="/contact?intent=site-visit" className="btn btn-gold !min-h-10 !px-4 text-[0.68rem]">Book a Site Visit</Link>
+          <Link href="/contact?intent=site-visit" className="btn btn-gold !min-h-10 !px-4 text-[0.68rem]">Book Consultation</Link>
         </nav>
         <button type="button" className="grid h-12 w-12 place-items-center border border-ivory/40 lg:hidden" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((v) => !v)}>
           <span className="sr-only">Menu</span>
@@ -60,7 +60,7 @@ export function Header({ logoUrl }: { logoUrl: string }) {
               </li>
             ))}
           </ul>
-          <Link href="/contact?intent=site-visit" className="btn btn-gold mt-8" onClick={() => setOpen(false)}>Book a Site Visit</Link>
+          <Link href="/contact?intent=site-visit" className="btn btn-gold mt-8" onClick={() => setOpen(false)}>Book Consultation</Link>
         </div>
       )}
     </header>

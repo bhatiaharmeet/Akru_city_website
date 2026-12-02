@@ -5,7 +5,7 @@ const LEADRAT_URL = "https://connect.leadrat.com/api/v1/integration/Website";
 const interestLabel: Record<string, string> = {
   brochure: "Download Brochure",
   "price-list": "Request Price List",
-  "site-visit": "Book a Site Visit",
+  "site-visit": "Book Consultation",
   virtual: "Schedule Virtual Consultation",
   callback: "Request Callback",
   legal: "Request Legal Documents",

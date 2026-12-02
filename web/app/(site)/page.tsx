@@ -56,7 +56,7 @@ export default async function HomePage() {
               <a className="btn btn-gold" href="#project">Explore Project</a>
               <Link className="btn btn-line" href={site.contact.brochureUrl || "/contact?intent=brochure"}>Download Brochure</Link>
               <Link className="btn btn-line" href="/pricing">Calculate Plot Price</Link>
-              <Link className="btn btn-line" href="/contact?intent=site-visit">Book a Site Visit</Link>
+              <Link className="btn btn-line" href="/contact?intent=site-visit">Book Consultation</Link>
             </div>
           </div>
           <div id="enquire" className="bg-ivory p-6 text-char">
@@ -138,7 +138,7 @@ export default async function HomePage() {
         <h2 className="font-serif text-5xl text-green">Your Land. Your Legacy.</h2>
         <p className="mt-4">See the project with the team, or price a plot before you share any personal details.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link className="btn btn-gold" href="/contact?intent=site-visit">Book a Site Visit</Link>
+          <Link className="btn btn-gold" href="/contact?intent=site-visit">Book Consultation</Link>
           <Link className="btn btn-green-line" href="/pricing">Calculate Your Plot Price</Link>
         </div>
         <p className="mt-10 text-xs leading-relaxed text-green/70">{DISCLAIMER}</p>

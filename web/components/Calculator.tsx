@@ -148,7 +148,7 @@ export function Calculator({ pricing, initialArea = "200", initialCategory = "st
             </div>
             <div className="mt-4 flex flex-wrap gap-3">
               <Link className="btn btn-line !min-h-10" href={"/contact?intent=payment-plan&" + query}>Request Payment Plan</Link>
-              <Link className="btn btn-line !min-h-10" href={"/contact?" + query}>Book a Site Visit</Link>
+              <Link className="btn btn-line !min-h-10" href={"/contact?" + query}>Book Consultation</Link>
               <Link className="btn btn-line !min-h-10" href={"/contact?intent=callback&" + query}>Request Callback</Link>
             </div>
           </>

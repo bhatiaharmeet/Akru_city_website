@@ -23,7 +23,7 @@ export default async function LocationPage() {
           <p className="mt-6 text-sm">Distances and travel times are omitted until they are verified. No kilometre or minute figure is published on this page.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             {ready ? <a className="btn btn-gold" href={"https://www.google.com/maps/dir/?api=1&destination=" + dest}>Get Directions</a> : <span className="btn btn-green-line opacity-70">Get Directions — coordinates not yet verified</span>}
-            <Link className="btn btn-green" href="/contact?intent=site-visit">Book a Guided Site Visit</Link>
+            <Link className="btn btn-green" href="/contact?intent=site-visit">Book Consultation</Link>
           </div>
         </div>
         <div className="min-h-80 bg-sage">
