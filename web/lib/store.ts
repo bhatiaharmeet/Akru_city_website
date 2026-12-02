@@ -65,7 +65,7 @@ export function normalizeSite(input: unknown): SiteContent {
       maxArea: num(p.maxArea, d.pricing.maxArea, 1),
     },
     contact: {
-      phone: str(s.contact?.phone, 40),
+      phone: str(s.contact?.phone, 40) || d.contact.phone,
       whatsapp: str(s.contact?.whatsapp, 40).replace(/[^\d]/g, ""),
       email: str(s.contact?.email, 120),
       address: str(s.contact?.address, 300),

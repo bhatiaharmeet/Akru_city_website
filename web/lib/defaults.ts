@@ -10,7 +10,7 @@ export const defaultSite: SiteContent = {
     maxArea: 100000,
   },
   contact: {
-    phone: "",
+    phone: "+91-8478044444",
     whatsapp: "",
     email: "",
     address: "",

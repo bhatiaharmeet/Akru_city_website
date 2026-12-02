@@ -35,7 +35,6 @@ export function Footer({ site }: { site: SiteContent }) {
           <h2 className="text-xs font-bold tracking-[0.18em] uppercase text-gold">Contact</h2>
           <ul className="mt-4 space-y-3 text-sm">
             <li>Phone<br />{site.contact.phone ? <a href={"tel:" + site.contact.phone}>{site.contact.phone}</a> : "Official number not yet published"}</li>
-            <li>Email<br />{site.contact.email ? <a href={"mailto:" + site.contact.email}>{site.contact.email}</a> : "Official email not yet published"}</li>
             <li>Location<br />{site.contact.address || "Akru, near Dholera SIR, Gujarat"}</li>
           </ul>
           {social.length > 0 && (

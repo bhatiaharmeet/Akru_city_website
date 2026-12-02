@@ -18,8 +18,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <div>
           <h2 className="font-serif text-4xl text-green">Official contact</h2>
           <ul className="mt-6 space-y-4 text-sm">
-            <li>Phone<br />{site.contact.phone || "Not yet published"}</li>
-            <li>Email<br />{site.contact.email || "Not yet published"}</li>
+            <li>Phone<br />{site.contact.phone ? <a href={"tel:" + site.contact.phone}>{site.contact.phone}</a> : "Not yet published"}</li>
             <li>Address<br />{site.contact.address || "Akru, near Dholera SIR, Gujarat"}</li>
           </ul>
           <p className="mt-6 text-sm">Only contact details approved for Akru City are shown. No other company is named here.</p>
