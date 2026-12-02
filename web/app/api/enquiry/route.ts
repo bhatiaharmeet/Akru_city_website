@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { INTENTS, type Enquiry } from "@/lib/types";
 import { getEnquiries, getSite, saveEnquiries } from "@/lib/store";
+import { leadratConfigured, sendToLeadrat } from "@/lib/crm";
 
 const hits = new Map<string, number[]>();
 
@@ -60,14 +61,17 @@ export async function POST(request: Request) {
   };
 
   const site = getSite();
+  const deliveries: boolean[] = [];
+  if (leadratConfigured()) deliveries.push(await sendToLeadrat(enquiry));
   if (site.integrations.crmWebhook.startsWith("https://")) {
     try {
-      const res = await fetch(site.integrations.crmWebhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(enquiry) });
-      enquiry.crmDelivered = res.ok;
+      const res = await fetch(site.integrations.crmWebhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(enquiry), signal: AbortSignal.timeout(10000) });
+      deliveries.push(res.ok);
     } catch {
-      enquiry.crmDelivered = false;
+      deliveries.push(false);
     }
   }
+  enquiry.crmDelivered = deliveries.length > 0 && deliveries.every(Boolean);
 
   const rows = getEnquiries();
   rows.unshift(enquiry);
