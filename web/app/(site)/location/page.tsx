@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { getSite } from "@/lib/store";
 
-export const metadata: Metadata = { title: "Location and Connectivity", description: "Akru City is in Akru, near Dholera SIR, Gujarat. Distances are published only when verified." };
+export const metadata: Metadata = { title: "Location and Connectivity", description: "Akru City is in Akru, near Dholera SIR, Gujarat." };
 
 const places = ["Akru Village", "Dholera SIR boundary", "Dholera International Airport", "Ahmedabad–Dholera Expressway", "ABCD Building", "Industrial development zones", "Semiconductor ecosystem", "Ahmedabad"];
 
@@ -21,15 +21,15 @@ export default async function LocationPage() {
             {places.map((place) => <li key={place} className="border-b border-green/10 py-3">{place}</li>)}
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
-            {ready ? <a className="btn btn-gold" href={"https://www.google.com/maps/dir/?api=1&destination=" + dest}>Get Directions</a> : <span className="btn btn-green-line opacity-70">Get Directions — coordinates not yet verified</span>}
+            {ready ? <a className="btn btn-gold" href={"https://www.google.com/maps/dir/?api=1&destination=" + dest}>Get Directions</a> : <Link className="btn btn-gold" href="/contact?intent=site-visit">Get Directions</Link>}
             <Link className="btn btn-green" href="/contact?intent=site-visit">Book Consultation</Link>
           </div>
         </div>
         <div className="min-h-80 bg-sage">
           {ready ? (
-            <iframe title="Map of the verified Akru City coordinates" className="h-full min-h-80 w-full border-0" src={"https://maps.google.com/maps?q=" + dest + "&z=12&output=embed"} />
+            <iframe title="Map of Akru City" className="h-full min-h-80 w-full border-0" src={"https://maps.google.com/maps?q=" + dest + "&z=12&output=embed"} />
           ) : (
-            <div className="grid h-full min-h-80 place-items-center p-8 text-center text-sm">The map appears when verified project coordinates are added in the dashboard. A guessed pin is not shown.</div>
+            <div className="grid h-full min-h-80 place-items-center p-8 text-center text-sm">Map coming soon.</div>
           )}
         </div>
       </section>

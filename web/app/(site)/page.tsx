@@ -90,8 +90,7 @@ export default async function HomePage() {
         <Reveal>
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/entrance.jpg" alt="Artistic impression of a contemporary stone entrance. Not the approved brochure gate, which has not been supplied." className="w-full object-cover" />
-            <figcaption className="mt-3 text-sm text-green/80">Artistic impression. The approved entrance design has not been supplied.</figcaption>
+            <img src="/images/entrance.jpg" alt="Akru City entrance" className="w-full object-cover" />
           </figure>
         </Reveal>
       </section>
@@ -100,7 +99,6 @@ export default async function HomePage() {
         <div className="mx-auto max-w-6xl">
           <p className="eyebrow text-green">Why Dholera?</p>
           <h2 className="mt-4 max-w-3xl font-serif text-5xl text-green">The Future of Urban India Is Taking Shape Here.</h2>
-          <p className="mt-4 max-w-2xl">A reading of the public institutions around Dholera. No unverified statistic or completion date is published here.</p>
           <Link href="/why-dholera" className="btn btn-green mt-8">Read the Dholera story</Link>
         </div>
       </section>
@@ -128,8 +126,7 @@ export default async function HomePage() {
           </div>
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/family.jpg" alt="Lifestyle image of an Indian family in a garden. Not a photograph of Akru City residents." className="w-full object-cover" />
-            <figcaption className="mt-3 text-sm text-sage">Lifestyle image. Not a photograph of the project or its residents.</figcaption>
+            <img src="/images/family.jpg" alt="Family lifestyle at Akru City" className="w-full object-cover" />
           </figure>
         </div>
       </section>

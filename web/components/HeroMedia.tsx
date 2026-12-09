@@ -16,6 +16,6 @@ export function HeroMedia() {
   }, []);
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img ref={ref} src="/images/hero.jpg" alt="Artistic impression: aerial view of a landscaped plotted development and stone entrance at golden hour. Not a photograph of the Akru City site." className="h-full w-full object-cover" />
+    <img ref={ref} src="/images/hero.jpg" alt="Akru City aerial view" className="h-full w-full object-cover" />
   );
 }

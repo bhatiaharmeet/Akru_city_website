@@ -3,14 +3,14 @@ import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { getSite } from "@/lib/store";
 
-export const metadata: Metadata = { title: "Payment Plan", description: "The Akru City payment schedule is published only when supplied by the project. Request it from the team." };
+export const metadata: Metadata = { title: "Payment Plan", description: "Request the Akru City payment schedule from the project team." };
 
 export default async function PaymentPage() {
   const site = (await getSite());
   const published = site.paymentPlan.published && site.paymentPlan.rows.length > 0;
   return (
     <>
-      <PageHero eyebrow="Payment plan" title="A schedule, when it is confirmed." lede="No instalment plan is invented, and none is copied from another development." />
+      <PageHero eyebrow="Payment plan" title="Payment Plan" lede="Request the current payment schedule from the Akru City team." />
       <section className="mx-auto max-w-3xl px-6 py-20">
         {published ? (
           <table className="w-full bg-white text-left">
@@ -20,7 +20,7 @@ export default async function PaymentPage() {
             </tbody>
           </table>
         ) : (
-          <p className="bg-white p-8">The payment schedule has not been supplied.</p>
+          <p className="bg-white p-8">Request the payment plan and the project team will share the current schedule.</p>
         )}
         <Link href="/contact?intent=payment-plan" className="btn btn-gold mt-8">Request Payment Plan</Link>
       </section>
