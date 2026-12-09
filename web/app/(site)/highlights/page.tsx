@@ -7,8 +7,8 @@ export const metadata: Metadata = { title: "Project Highlights", description: "P
 
 const items = [
   ["Premium Residential Plots", "A residential plotted development for a future home or a long-term land asset."],
-  ["Strategic Location Near Dholera SIR", "Akru, near Dholera SIR, Ahmedabad District, Gujarat. The project is not described as inside the SIR."],
-  ["Thoughtfully Planned Development", "Roads, demarcation, lighting and open spaces are described as planned and remain subject to approved specifications."],
+  ["Strategic Location Near Dholera SIR", "Akru, near Dholera SIR, Ahmedabad District, Gujarat."],
+  ["Thoughtfully Planned Development", "Roads, demarcation, lighting and open spaces are planned across the development."],
   ["Published basic sale price", "The basic sale price is stated per square yard. Development charges and applicable PLC are additional."],
   ["Site Visit Assistance", "A site visit can be requested. It is confirmed when the project team responds."],
   ["Documentation Assistance", "Legal documents can be requested. Only verified statuses are published."],

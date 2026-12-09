@@ -17,24 +17,24 @@ export function buildFaqs(site: SiteContent) {
     : "A published inventory has not been uploaded. Illustrative calculator sizes are " + sizes + ". Those sizes are for pricing only and are not a statement of what is available.";
   const plan = site.paymentPlan.published && site.paymentPlan.rows.length
     ? "The published schedule is: " + site.paymentPlan.rows.map((row) => row.milestone + " — " + row.detail).join("; ") + "."
-    : "A payment schedule has not been published. Use Request Payment Plan. This website does not invent a schedule or copy one from another development.";
+    : "A payment schedule has not been published yet. Use Request Payment Plan and the project team can share the current schedule.";
   const approvals = site.documents.map((doc) => doc.title + ": " + doc.status).join(". ") + ".";
   const brochure = site.contact.brochureUrl
     ? "Use Download Brochure in the header, footer, or mobile bar."
     : "The brochure file has not been published. Submit a Download Brochure enquiry and the project team can share it when it is available.";
 
   return [
-    { q: "Where is Akru City located?", a: "Akru City is in Akru, near Dholera SIR, Ahmedabad District, Gujarat, India. Survey number 1205/P is subject to document verification." },
+    { q: "Where is Akru City located?", a: "Akru City is in Akru, near Dholera SIR, Ahmedabad District, Gujarat, India." },
     { q: "What is the current plot price?", a: "The basic sale price is " + bsp + " per square yard. Prices are subject to change and plot availability." },
     { q: "What are development charges?", a: devAnswer },
     { q: "What is PLC?", a: "Preferential location charges are " + plc + " per square yard on applicable preferential plots. A standard plot has no PLC." },
     { q: "What plot sizes are available?", a: inventory },
     { q: "What is the payment plan?", a: plan },
-    { q: "What legal approvals are available?", a: approvals + " Nothing on this website should be read as a granted approval unless the status says the document is published." },
-    { q: "Is registration open?", a: "Registration status has not been confirmed on this website beyond the document status above. Submit an enquiry and the project team will confirm the current position." },
-    { q: "Can I construct a house?", a: "Akru City is a residential plotted development. Construction is subject to applicable permissions and approved plans. This website does not confirm that building permission has been granted." },
-    { q: "Is Akru City inside Dholera SIR?", a: "Akru City is described as near Dholera SIR. This website does not state that the project is inside Dholera SIR." },
-    { q: "Can NRIs purchase plots?", a: "NRI buyers can submit an NRI enquiry. Eligibility to purchase is subject to applicable law and confirmation by the project. This website does not state that a purchase is approved." },
+    { q: "What legal approvals are available?", a: approvals },
+    { q: "Is registration open?", a: "See the Sale Deed and Registration Information status on Legal Documents, or submit an enquiry and the project team will confirm." },
+    { q: "Can I construct a house?", a: "Akru City is a residential plotted development. Construction follows applicable permissions and approved plans." },
+    { q: "Is Akru City inside Dholera SIR?", a: "Akru City is in Akru, near Dholera SIR, Ahmedabad District, Gujarat." },
+    { q: "Can NRIs purchase plots?", a: "NRI buyers can submit an NRI enquiry. The project team will confirm eligibility under applicable law." },
     { q: "How can I arrange a site visit?", a: "Use Book Consultation and share your contact details. A visit is confirmed only when the project team responds." },
     { q: "How can I download the brochure?", a: brochure },
     { q: "How can I check plot availability?", a: site.plots.length ? "Open Plot Availability or the master plan. The colour key shows the status uploaded by management, and it remains subject to confirmation." : "Open Plot Availability. Until management uploads inventory, no plot is marked available, booked, or on hold." },

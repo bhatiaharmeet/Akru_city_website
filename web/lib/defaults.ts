@@ -27,7 +27,7 @@ export const defaultSite: SiteContent = {
     { id: "noc", title: "NOC", status: "Done", note: "Documentation is available on request from the project team.", fileUrl: "" },
     { id: "title", title: "Land Title Documents", status: "Done", note: "Documentation is available on request from the project team.", fileUrl: "" },
     { id: "layout", title: "Approved Layout", status: "Done", note: "The approved layout is available on request from the project team.", fileUrl: "" },
-    { id: "survey", title: "Survey Number Details", status: "Subject to document verification", note: "Survey number 1205/P is subject to document verification.", fileUrl: "" },
+    { id: "survey", title: "Survey Number Details", status: "Done", note: "Survey number 1205/P. Details are available on request from the project team.", fileUrl: "" },
     { id: "deed", title: "Sale Deed and Registration Information", status: "Open", note: "Registration information is available on request from the project team.", fileUrl: "" },
     { id: "rera", title: "RERA Registration or Applicable Exemption", status: "Done", note: "RERA registration or applicable exemption details are available on request from the project team.", fileUrl: "" },
   ],
@@ -78,7 +78,7 @@ export const defaultSite: SiteContent = {
       slug: "a-bond-with-happiness",
       title: "A bond with happiness",
       excerpt: "Akru City is a residential plotted development in Akru, near Dholera SIR, offered at a published basic sale price.",
-      body: "Akru City is a thoughtfully planned residential plotted development located in Akru, near Dholera SIR, Gujarat.\n\nThe published basic sale price is ₹9,999 per square yard. Preferential location charges are ₹1,000 per square yard where they apply. Development charges are additional. This note does not estimate returns, and it does not describe the project as being inside Dholera SIR.\n\nPlot availability, the payment schedule, and legal approvals are published on this website only after they are confirmed by the project.",
+      body: "Akru City is a thoughtfully planned residential plotted development located in Akru, near Dholera SIR, Gujarat.\n\nThe published basic sale price is ₹9,999 per square yard. Preferential location charges are ₹1,000 per square yard where they apply. Development charges are additional.\n\nPlot availability, the payment schedule, and legal approvals are shown on this website as confirmed by the project.",
     },
   ],
   seoDescription:

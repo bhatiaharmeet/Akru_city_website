@@ -13,14 +13,13 @@ export default async function LocationPage() {
   const dest = ready ? site.map.lat + "," + site.map.lng : "";
   return (
     <>
-      <PageHero eyebrow="Location" title="Connected to Tomorrow." lede="Akru City is in Akru, near Dholera SIR, Ahmedabad District, Gujarat. It is not described as inside Dholera SIR." />
+      <PageHero eyebrow="Location" title="Connected to Tomorrow." lede="Akru City is in Akru, near Dholera SIR, Ahmedabad District, Gujarat." />
       <section className="mx-auto grid max-w-6xl gap-10 px-6 py-20 lg:grid-cols-2">
         <div>
           <h2 className="font-serif text-4xl text-green">The relationship of the site</h2>
           <ul className="mt-6 space-y-3">
             {places.map((place) => <li key={place} className="border-b border-green/10 py-3">{place}</li>)}
           </ul>
-          <p className="mt-6 text-sm">Distances and travel times are omitted until they are verified. No kilometre or minute figure is published on this page.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             {ready ? <a className="btn btn-gold" href={"https://www.google.com/maps/dir/?api=1&destination=" + dest}>Get Directions</a> : <span className="btn btn-green-line opacity-70">Get Directions — coordinates not yet verified</span>}
             <Link className="btn btn-green" href="/contact?intent=site-visit">Book Consultation</Link>
