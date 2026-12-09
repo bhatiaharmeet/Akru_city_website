@@ -15,8 +15,7 @@ export default function AboutPage() {
         </div>
         <figure>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/family.jpg" alt="Lifestyle image of an Indian family together outdoors" className="w-full object-cover" />
-          <figcaption className="mt-3 text-sm">Lifestyle image</figcaption>
+          <img src="/images/family.jpg" alt="Family at Akru City" className="w-full object-cover" />
         </figure>
       </section>
     </>
