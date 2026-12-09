@@ -21,7 +21,6 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             <li>Phone<br />{site.contact.phone ? <a href={"tel:" + site.contact.phone}>{site.contact.phone}</a> : "Not yet published"}</li>
             <li>Address<br />{site.contact.address || "Akru, near Dholera SIR, Gujarat"}</li>
           </ul>
-          <p className="mt-6 text-sm">Only contact details approved for Akru City are shown. No other company is named here.</p>
         </div>
         <div className="bg-white p-6">
           <EnquiryForm intent={intent} plotId={plotId} estimate={estimate} />
