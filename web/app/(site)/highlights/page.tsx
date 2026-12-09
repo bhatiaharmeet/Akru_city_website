@@ -10,7 +10,7 @@ const items = [
   ["Strategic Location Near Dholera SIR", "Akru, near Dholera SIR, Ahmedabad District, Gujarat."],
   ["Thoughtfully Planned Development", "Roads, demarcation, lighting and open spaces are planned across the development."],
   ["Published basic sale price", "The basic sale price is stated per square yard. Development charges and applicable PLC are additional."],
-  ["Site Visit Assistance", "A site visit can be requested. It is confirmed when the project team responds."],
+  ["Site Visit Assistance", "A site visit can be requested."],
   ["Documentation Assistance", "Legal documents can be requested. Only verified statuses are published."],
 ];
 
