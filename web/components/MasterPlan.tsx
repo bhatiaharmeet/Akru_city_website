@@ -36,9 +36,9 @@ export function MasterPlan({ plots, pricing }: { plots: Plot[]; pricing: Pricing
   if (!plots.length) {
     return (
       <div className="border border-dashed border-green/30 bg-white p-8">
-        <h2 className="font-serif text-4xl text-green">Inventory not yet published</h2>
-        <p className="mt-4 max-w-2xl">Plot numbers, sizes and availability have not been uploaded. Availability is subject to confirmation. No plot is shown as available, booked or on hold, because inventory is not invented.</p>
-        <Link href="/pricing" className="btn btn-gold mt-6">Calculate a plot price</Link>
+        <h2 className="font-serif text-4xl text-green">For inventory update</h2>
+        <p className="mt-4 max-w-2xl">Kindly contact our relationship manager for the latest inventory update.</p>
+        <Link href="/contact?intent=callback" className="btn btn-gold mt-6">Contact relationship manager</Link>
       </div>
     );
   }
